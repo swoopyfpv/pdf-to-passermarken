@@ -320,7 +320,7 @@ async function convert() {
   $("dl").classList.remove("on");
 
   try {
-    const pdf = await pdfjsLib.getDocument({ data: pdfBytes.slice() }).promise;
+    const pdf = await pdfjsLib.getDocument({ data: pdfBytes.slice(), isEvalSupported: false }).promise;
     const { jsPDF } = window.jspdf;
     let doc = null;
 
